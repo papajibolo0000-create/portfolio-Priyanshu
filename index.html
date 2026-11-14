@@ -1,820 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRIYANSHU KUMAR — 3D PORTFOLIO</title>
-    
-    <!-- GSAP & ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIYANSHU KUMAR — 3D PORTFOLIO</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js">
+/* nav -> horizontal position */
+links.forEach(a=>a.addEventListener('click',e=>{
+  if(!hst||!matchMedia('(min-width:901px)').matches)return;
+  const pn=document.getElementById(a.getAttribute('href').slice(1)).parentElement,track=$('.h-track');
+  const dist=track.scrollWidth-innerWidth,shift=gsap.utils.clamp(0,dist,pn.offsetLeft+pn.offsetWidth/2-innerWidth/2);
+  e.preventDefault();scrollTo({top:hst.start+shift/dist*(hst.end-hst.start),behavior:'smooth'});
+}));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff6b00;--o2:#ff8533;--bg:#030303}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,.tilted-card{scroll-margin-top:100px}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@media (hover:hover) and (pointer:fine){*{cursor:none!important}}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(600px circle at var(--gx,50%) var(--gy,30%),rgba(255,107,0,.10),transparent 60%)}
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+/* cursor */
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+#three{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.marquee{width:100%;overflow:hidden;white-space:nowrap;position:relative;z-index:1;will-change:transform}
+.track{display:inline-block;animation:mq 26s linear infinite;font-family:'Anton',sans-serif;font-size:clamp(2.2rem,6vw,5rem);letter-spacing:2px;color:transparent;-webkit-text-stroke:1px rgba(255,107,0,.6)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:900px){.live{display:none}}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            cursor: none;
-        }
+/* header */
+header{position:fixed;top:0;left:0;width:100%;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;z-index:100;
+ background:rgba(3,3,3,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--o),#ffb380);transform:scaleX(0);transform-origin:left}
+.brand-logo{font-weight:700;font-size:12px;letter-spacing:2px}
+.brand-logo span{color:var(--o)}
+.header-nav{display:flex;gap:20px;flex-wrap:wrap}
+.header-nav a{color:#777;text-decoration:none;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.header-nav a::after{content:'';position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--o);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.header-nav a:hover,.header-nav a.active{color:var(--o)}
+.header-nav a.active::after,.header-nav a:hover::after{transform:scaleX(1)}
 
-        body {
-            background-color: #030303;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+/* layout */
+.portfolio-wrapper{position:relative;z-index:1;width:100vw;min-height:100vh;perspective:1400px;padding:120px 0 150px;display:flex;flex-direction:column;align-items:center;gap:60px}
+.tilted-card{width:85%;max-width:1100px;background:linear-gradient(145deg,rgba(14,14,14,.84),rgba(6,6,6,.9));
+ border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:50px;position:relative;overflow:hidden;
+ box-shadow:0 30px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1);transform-style:preserve-3d;will-change:transform;transition:border-color .3s,box-shadow .3s}
+.tilted-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,107,0,.16),transparent 55%)}
+.tilted-card:hover::before{opacity:1}
+.tilted-card:hover{border-color:rgba(255,107,0,.5);box-shadow:0 40px 80px rgba(255,107,0,.15),inset 0 1px 0 rgba(255,107,0,.3)}
+.tilted-card>*{position:relative}
+.section-tag{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--o);margin-bottom:8px;font-weight:600}
+.section-desc-title{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1px;margin-bottom:30px}
+.h2{font-family:'Anton',sans-serif;font-size:2.2rem;text-transform:uppercase;margin-bottom:15px}
 
-        /* Custom Cursor with smooth trailing physics */
-        .cursor-dot {
-            width: 6px;
-            height: 6px;
-            background-color: #ff6b00;
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 10px #ff6b00, 0 0 20px #ff6b00;
-        }
+/* hero */
+.hero-content{text-align:center;padding:30px 0}
+.hero-subtitle{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--o);margin-bottom:14px}
+.giant-name{font-family:'Anton',sans-serif;font-size:clamp(3rem,10vw,9rem);line-height:1;text-transform:uppercase;letter-spacing:-1px;overflow:hidden;padding-bottom:.08em}
+.giant-name .ch{display:inline-block;background:linear-gradient(180deg,#fff 20%,#444 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:filter .3s}
+.giant-name .ch:hover{filter:drop-shadow(0 0 14px var(--o))}
 
-        .cursor-zoom {
-            position: fixed;
-            width: 40px;
-            height: 40px;
-            border: 1px solid rgba(255, 107, 0, 0.5);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), height 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s;
-            box-shadow: inset 0 0 15px rgba(255, 107, 0, 0.1);
-        }
+/* about */
+.about-grid{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+.avatar-box{height:240px;background:#0b0b0b;border:1px solid rgba(255,255,255,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--o);font-size:3rem;position:relative;overflow:hidden}
+.avatar-box::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,107,0,.15),transparent 70%)}
+.about-text h2{font-family:'Anton',sans-serif;font-size:2.5rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.about-text p{font-size:13px;color:#999;line-height:1.7;font-weight:300}
 
-        /* Header Navbar */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            background: rgba(3, 3, 3, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
+/* projects */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj-box,.req-card,.passion-card,.dim-feature-item{position:relative;overflow:hidden}
+.proj-box::before,.req-card::before,.passion-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),rgba(255,107,0,.18),transparent 70%)}
+.proj-box:hover::before,.req-card:hover::before,.passion-card:hover::before{opacity:1}
+.proj-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:25px;border-radius:6px;transition:transform .3s,border-color .3s;display:flex;flex-direction:column;justify-content:space-between}
+.proj-box:hover{border-color:rgba(255,107,0,.5);transform:translateY(-4px)}
+.proj-title{font-family:'Anton',sans-serif;font-size:1.4rem;text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px}
+.proj-desc{font-size:11px;color:#888;line-height:1.6;margin-bottom:20px}
+.mediafire-btn{display:inline-flex;align-items:center;gap:8px;background:var(--o);color:#fff;padding:10px 18px;text-decoration:none;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:600;border-radius:4px;align-self:flex-start;box-shadow:0 4px 15px rgba(255,107,0,.3);transition:background .3s,box-shadow .3s}
+.mediafire-btn:hover{background:var(--o2);box-shadow:0 6px 20px rgba(255,107,0,.5)}
+.proj-link{font-size:10px;color:var(--o);text-decoration:none;text-transform:uppercase;letter-spacing:1px;font-weight:600;align-self:flex-start;display:inline-block}
 
-        .brand-logo {
-            font-weight: 700;
-            font-size: 12px;
-            letter-spacing: 2px;
-            color: #fff;
-        }
+/* upcoming */
+.dimensionweb-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,107,0,.3);padding:35px;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.dimensionweb-card h3{font-family:'Anton',sans-serif;font-size:2.2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.dimensionweb-card p{font-size:13px;color:#aaa;margin-bottom:20px;line-height:1.7}
+.dim-features{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.dim-feature-item{background:rgba(255,107,0,.04);border:1px solid rgba(255,107,0,.2);padding:15px 20px;border-radius:6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#ffb380;font-weight:600;display:flex;align-items:center;gap:10px;transition:transform .3s,background .3s,border-color .3s}
+.dim-feature-item:hover{transform:translateY(-3px);background:rgba(255,107,0,.08);border-color:var(--o)}
 
-        .brand-logo span {
-            color: #ff6b00;
-        }
+/* requirements + passion */
+.requirements-grid,.passion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.req-card,.passion-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;transition:border-color .3s,transform .3s}
+.req-card{padding:25px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.passion-card{padding:30px 20px;text-align:center}
+.req-card:hover,.passion-card:hover{border-color:rgba(255,107,0,.5);transform:translateY(-4px)}
+.req-card i,.passion-card i{font-size:1.8rem;color:var(--o);margin-bottom:12px;display:inline-block;transition:transform .4s}
+.req-card:hover i,.passion-card:hover i{transform:scale(1.2) rotate(-6deg)}
+.req-card h3,.passion-card h3{font-family:'Anton',sans-serif;font-size:1.35rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.req-card p,.passion-card p{font-size:11px;color:#888;line-height:1.5;margin-bottom:15px}
+.passion-card p{margin:0}
+.req-btn{display:inline-block;border:1px solid var(--o);color:var(--o);padding:6px 12px;text-decoration:none;font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:600;border-radius:4px;align-self:flex-start;transition:background .3s,color .3s}
+.req-btn:hover{background:var(--o);color:#fff}
 
-        .header-nav {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+/* contact */
+.contact-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.contact-box h2{font-family:'Anton',sans-serif;font-size:2.5rem;text-transform:uppercase;letter-spacing:1px}
+.email-btn{background:var(--o);color:#fff;padding:12px 25px;text-decoration:none;font-size:11px;letter-spacing:1.5px;font-weight:600;border-radius:4px;display:inline-block;box-shadow:0 4px 20px rgba(255,107,0,.35)}
 
-        .header-nav a {
-            color: #777;
-            text-decoration: none;
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: 1.5px;
-            transition: color 0.3s;
-            text-transform: uppercase;
-        }
+/* scroll indicator */
+.scroll-indicator{position:fixed;right:40px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:15px;z-index:100}
+.scroll-line{width:2px;height:140px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px}
+.scroll-thumb{position:absolute;top:0;left:0;width:100%;height:40px;background:var(--o);border-radius:2px}
+.scroll-text{writing-mode:vertical-rl;font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#888}
 
-        .header-nav a:hover {
-            color: #ff6b00;
-        }
-
-        /* 3D Perspective Wrapper Container */
-        .portfolio-wrapper {
-            position: relative;
-            width: 100vw;
-            min-height: 100vh;
-            perspective: 1400px;
-            padding-top: 120px;
-            padding-bottom: 150px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 60px;
-        }
-
-        /* Tilted 3D Cards */
-        .tilted-card {
-            width: 85%;
-            max-width: 1100px;
-            background: linear-gradient(145deg, rgba(14, 14, 14, 0.95), rgba(6, 6, 6, 0.98));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 8px;
-            padding: 50px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-            transform-style: preserve-3d;
-            transform: rotateX(10deg) translateY(0px);
-            transition: border-color 0.3s, box-shadow 0.3s;
-            position: relative;
-            will-change: transform;
-        }
-
-        .tilted-card:hover {
-            border-color: rgba(255, 107, 0, 0.5);
-            box-shadow: 0 40px 80px rgba(255,107,0,0.15), inset 0 1px 0 rgba(255,107,0,0.3);
-        }
-
-        .section-tag {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: #ff6b00;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .section-desc-title {
-            font-size: 11px;
-            color: #777;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 30px;
-        }
-
-        /* HERO CARD CONTENT */
-        .hero-content {
-            text-align: center;
-            padding: 30px 0;
-        }
-
-        .hero-subtitle {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #ff6b00;
-            margin-bottom: 10px;
-        }
-
-        .giant-name {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(3rem, 10vw, 9rem);
-            line-height: 0.9;
-            text-transform: uppercase;
-            background: linear-gradient(180deg, #ffffff 20%, #444444 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-
-        /* ABOUT CARD CONTENT */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .avatar-box {
-            width: 100%;
-            height: 240px;
-            background: #0b0b0b;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #ff6b00;
-            font-size: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .avatar-box::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
-        }
-
-        .about-text h2 {
-            font-family: 'Anton', sans-serif;
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .about-text p {
-            font-size: 13px;
-            color: #999;
-            line-height: 1.7;
-            font-weight: 300;
-        }
-
-        /* PROJECTS GRID */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .proj-box {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.06);
-            padding: 25px;
-            border-radius: 6px;
-            transition: transform 0.3s ease, border-color 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .proj-box:hover {
-            border-color: rgba(255,107,0,0.5);
-            transform: translateY(-4px);
-        }
-
-        .proj-title {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.4rem;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .proj-desc {
-            font-size: 11px;
-            color: #888;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .mediafire-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #ff6b00;
-            color: #fff;
-            padding: 10px 18px;
-            text-decoration: none;
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
-            align-self: flex-start;
-            box-shadow: 0 4px 15px rgba(255,107,0,0.3);
-        }
-
-        .mediafire-btn:hover {
-            transform: scale(1.05);
-            background: #ff8533;
-            box-shadow: 0 6px 20px rgba(255,107,0,0.5);
-        }
-
-        .proj-link {
-            font-size: 10px;
-            color: #ff6b00;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        /* UPCOMING PROJECTS / DIMENSIONWEB AI STYLING (Images removed, clean interactive layout) */
-        .upcoming-showcase {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .dimensionweb-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255, 107, 0, 0.3);
-            padding: 35px;
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
-        .dimensionweb-card h3 {
-            font-family: 'Anton', sans-serif;
-            font-size: 2.2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            color: #fff;
-        }
-
-        .dimensionweb-card p {
-            font-size: 13px;
-            color: #aaa;
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
-        .dim-features {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .dim-feature-item {
-            background: rgba(255,107,0,0.04);
-            border: 1px solid rgba(255,107,0,0.2);
-            padding: 15px 20px;
-            border-radius: 6px;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #ffb380;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.3s, background 0.3s;
-        }
-
-        .dim-feature-item:hover {
-            transform: translateY(-3px);
-            background: rgba(255,107,0,0.08);
-            border-color: #ff6b00;
-        }
-
-        /* REQUIREMENTS GRID */
-        .requirements-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .req-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 25px 20px;
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.3s;
-        }
-
-        .req-card:hover {
-            border-color: rgba(255,107,0,0.5);
-            background: rgba(255,107,0,0.03);
-        }
-
-        .req-card i {
-            font-size: 1.8rem;
-            color: #ff6b00;
-            margin-bottom: 12px;
-        }
-
-        .req-card h3 {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.3rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .req-card p {
-            font-size: 11px;
-            color: #888;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-
-        .req-btn {
-            display: inline-block;
-            background: transparent;
-            border: 1px solid #ff6b00;
-            color: #ff6b00;
-            padding: 6px 12px;
-            text-decoration: none;
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: all 0.3s;
-            align-self: flex-start;
-        }
-
-        .req-btn:hover {
-            background: #ff6b00;
-            color: #fff;
-        }
-
-        /* PASSION CARDS */
-        .passion-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .passion-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 30px 20px;
-            border-radius: 6px;
-            text-align: center;
-            transition: transform 0.2s ease, border-color 0.3s;
-        }
-
-        .passion-card:hover {
-            border-color: rgba(255,107,0,0.5);
-            background: rgba(255,107,0,0.03);
-        }
-
-        .passion-card i {
-            font-size: 2rem;
-            color: #ff6b00;
-            margin-bottom: 15px;
-        }
-
-        .passion-card h3 {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.4rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .passion-card p {
-            font-size: 11px;
-            color: #888;
-            line-height: 1.5;
-        }
-
-        /* CONTACT CARD CONTENT */
-        .contact-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .contact-box h2 {
-            font-family: 'Anton', sans-serif;
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .email-btn {
-            background: #ff6b00;
-            color: #fff;
-            padding: 12px 25px;
-            text-decoration: none;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: transform 0.2s;
-        }
-
-        .email-btn:hover {
-            transform: scale(1.05);
-        }
-
-        /* Right Side Scroll Indicator Line */
-        .scroll-indicator {
-            position: fixed;
-            right: 40px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            z-index: 100;
-        }
-
-        .scroll-line {
-            width: 2px;
-            height: 140px;
-            background: rgba(255,255,255,0.08);
-            position: relative;
-            overflow: hidden;
-            border-radius: 2px;
-        }
-
-        .scroll-thumb {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 40px;
-            background: #ff6b00;
-            border-radius: 2px;
-        }
-
-        .scroll-text {
-            writing-mode: vertical-rl;
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #888;
-        }
-
-        @media (max-width: 900px) {
-            .about-grid, .projects-grid, .passion-grid, .requirements-grid, .dim-features {
-                grid-template-columns: 1fr;
-            }
-            .tilted-card {
-                width: 92%;
-                padding: 25px;
-            }
-            .scroll-indicator {
-                display: none;
-            }
-        }
-    </style>
+a:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+@media (max-width:900px){
+ .about-grid,.projects-grid,.passion-grid,.requirements-grid,.dim-features{grid-template-columns:1fr}
+ .tilted-card{width:92%;padding:25px}.scroll-indicator{display:none}header{padding:16px 20px}.header-nav{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* horizontal scroll layout */
+.h-track{display:flex;flex-direction:column;align-items:center;gap:60px;width:100%}
+@media (min-width:901px){
+ .portfolio-wrapper{display:block;height:100vh;min-height:0;padding:0;overflow:hidden}
+ .h-track{flex-direction:row;gap:7vw;height:100vh;width:max-content;padding:70px 14vw 0;will-change:transform}
+ .pn{flex:none;width:min(1000px,72vw)}
+ .tilted-card{width:100%;max-width:none;max-height:calc(100vh - 150px);overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+ .tilted-card::-webkit-scrollbar{display:none}
+ .marquee{position:fixed;left:0;bottom:34px;opacity:.5}
+ .scroll-indicator{right:auto;left:50%;top:auto;bottom:22px;transform:translateX(-50%);flex-direction:row}
+ .scroll-line{width:140px;height:2px}.scroll-thumb{width:40px;height:100%}.scroll-text{writing-mode:horizontal-tb}
+}
+@media (max-width:900px){.pn{display:contents}.marquee{display:none}}
+.ic svg{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mediafire-btn .ic{font-size:14px;display:inline-flex}
+.dim-feature-item .ic{font-size:17px;display:inline-flex;color:var(--o)}
+.mono{position:relative;width:170px;height:170px;display:grid;place-items:center;z-index:1}
+.mono svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.mono .r1{fill:none;stroke:rgba(255,107,0,.7);stroke-width:1.5;stroke-dasharray:3 9}
+.mono .r2{fill:none;stroke:rgba(255,255,255,.14)}
+.mono .orb{fill:#ff6b00;filter:drop-shadow(0 0 6px #ff6b00)}
+.mono b{font-family:'Anton',sans-serif;font-size:3.8rem;letter-spacing:2px;background:linear-gradient(180deg,#fff,#ff8533);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
+<canvas id="fx"></canvas>
+<canvas id="three"></canvas>
 
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-zoom" id="cursorZoom"></div>
+<header>
+ <div class="brand-logo">PRIYANSHU KUMAR <span>®</span></div>
+ <nav class="header-nav">
+  <a href="#hero">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#upcoming">Upcoming</a><a href="#requirements">Requirements</a><a href="#passion">Passion</a><a href="#contact">Contact</a>
+ </nav>
+ <div class="progress" id="progress"></div>
+</header>
 
-    <header>
-        <div class="brand-logo">PRIYANSHU KUMAR <span>®</span></div>
-        <div class="header-nav">
-            <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#upcoming">Upcoming</a>
-            <a href="#requirements">Requirements</a>
-            <a href="#passion">Passion</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </header>
+<div class="scroll-indicator"><div class="scroll-text">Scroll to explore</div><div class="scroll-line"><div class="scroll-thumb" id="thumb"></div></div></div>
 
-    <div class="scroll-indicator">
-        <div class="scroll-text">Scroll to explore</div>
-        <div class="scroll-line">
-            <div class="scroll-thumb" id="scrollThumb"></div>
-        </div>
-    </div>
+<div class="marquee" id="mq"><div class="track"><span>FULL STACK DEVELOPER ✦ CREATIVE DESIGNER ✦ VIDEO EDITOR ✦ GAMER ✦ </span><span>FULL STACK DEVELOPER ✦ CREATIVE DESIGNER ✦ VIDEO EDITOR ✦ GAMER ✦ </span></div></div>
+<main class="portfolio-wrapper"><div class="h-track">
+ <div class="tilted-card" id="hero">
+  <div class="section-tag">01</div>
+  <div class="section-desc-title">Hero Section // Make an impression</div>
+  <div class="hero-content">
+   <div class="hero-subtitle">Full Stack Developer &amp; Creative Designer</div>
+   <h1 class="giant-name" id="name">Priyanshu</h1>
+  </div>
+ </div>
 
-    <div class="portfolio-wrapper">
-        
-        <!-- 01 // HERO SECTION -->
-        <div class="tilted-card" id="hero">
-            <div class="section-tag">01</div>
-            <div class="section-desc-title">Hero Section // Make an impression</div>
-            <div class="hero-content">
-                <div class="hero-subtitle">Full Stack Developer & Creative Designer</div>
-                <h1 class="giant-name">Priyanshu</h1>
-            </div>
-        </div>
+ <div class="tilted-card" id="about">
+  <div class="section-tag">02</div>
+  <div class="section-desc-title">About Section // My journey &amp; story</div>
+  <div class="about-grid">
+   <div class="avatar-box"><div class="mono"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="88"/><circle class="r2" cx="100" cy="100" r="70"/><circle class="orb" cx="100" cy="12" r="5"/></svg><b>PK</b></div></div>
+   <div class="about-text"><h2>About Me</h2>
+    <p>I'm a passionate developer and creator who loves turning ideas into real digital experiences. I enjoy building modern web interfaces, creative edits, and engaging interactive systems.</p></div>
+  </div>
+ </div>
 
-        <!-- 02 // ABOUT SECTION -->
-        <div class="tilted-card" id="about">
-            <div class="section-tag">02</div>
-            <div class="section-desc-title">About Section // My journey & story</div>
-            <div class="about-grid">
-                <div class="avatar-box">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <div class="about-text">
-                    <h2>About Me</h2>
-                    <p>I'm a passionate developer and creator who loves turning ideas into real digital experiences. I enjoy building modern web interfaces, creative edits, and engaging interactive systems.</p>
-                </div>
-            </div>
-        </div>
+ <div class="tilted-card" id="projects">
+  <div class="section-tag">03</div>
+  <div class="section-desc-title">Projects Section // Ideas into reality</div>
+  <div class="h2">Featured Work</div>
+  <div class="projects-grid">
+   <div class="proj-box"><div><div class="proj-title">Siya AI Agent</div><div class="proj-desc">Smart web-based browser assistant with voice commands and Gemini API.</div></div>
+    <a href="https://siya-smoky.vercel.app/" class="proj-link mag" data-cursor="Open" target="_blank" rel="noopener">View Project →</a></div>
+   <div class="proj-box"><div><div class="proj-title">Jarvis Air Mouse</div><div class="proj-desc">Computer vision system enabling touchless PC cursor control via webcam. Click below to download setup from MediaFire.</div></div>
+    <a href="https://www.mediafire.com/file/5xf5fwhsbj3enrm/Jarvis_Air_Mouse_Setup.exe/file" class="mediafire-btn mag" data-cursor="Get" target="_blank" rel="noopener"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg></i> Download Air Mouse</a></div>
+   <div class="proj-box" style="grid-column:1/-1"><div><div class="proj-title">Virtual Steering</div><div class="proj-desc">Hand-gesture controller mapped for high-precision racing games. Click below to download setup from MediaFire.</div></div>
+    <a href="https://www.mediafire.com/file/ur9pagisqd5ta5e/AI_Pro_Racing_Setup.exe/file" class="mediafire-btn mag" data-cursor="Get" target="_blank" rel="noopener"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg></i> Download Virtual Steering</a></div>
+  </div>
+ </div>
 
-        <!-- 03 // PROJECTS SECTION -->
-        <div class="tilted-card" id="projects">
-            <div class="section-tag">03</div>
-            <div class="section-desc-title">Projects Section // Ideas into reality</div>
-            <div style="font-family:'Anton', sans-serif; font-size:2.2rem; text-transform:uppercase; margin-bottom:15px;">Featured Work</div>
-            <div class="projects-grid">
-                <div class="proj-box">
-                    <div>
-                        <div class="proj-title">Siya AI Agent</div>
-                        <div class="proj-desc">Smart web-based browser assistant with voice commands and Gemini API.</div>
-                    </div>
-                    <a href="https://siya-smoky.vercel.app/" class="proj-link" target="_blank">View Project →</a>
-                </div>
-                <div class="proj-box">
-                    <div>
-                        <div class="proj-title">Jarvis Air Mouse</div>
-                        <div class="proj-desc">Computer vision system enabling touchless PC cursor control via webcam. Click below to download setup from MediaFire.</div>
-                    </div>
-                    <a href="https://www.mediafire.com/file/5xf5fwhsbj3enrm/Jarvis_Air_Mouse_Setup.exe/file" class="mediafire-btn" target="_blank">
-                        <i class="fa-solid fa-download"></i> Download Air Mouse
-                    </a>
-                </div>
-                <div class="proj-box" style="grid-column: 1 / -1;">
-                    <div>
-                        <div class="proj-title">Virtual Steering</div>
-                        <div class="proj-desc">Hand-gesture controller mapped for high-precision racing games. Click below to download setup from MediaFire.</div>
-                    </div>
-                    <a href="https://www.mediafire.com/file/ur9pagisqd5ta5e/AI_Pro_Racing_Setup.exe/file" class="mediafire-btn" target="_blank">
-                        <i class="fa-solid fa-download"></i> Download Virtual Steering
-                    </a>
-                </div>
-            </div>
-        </div>
+ <div class="tilted-card" id="upcoming">
+  <div class="section-tag">04</div>
+  <div class="section-desc-title">Upcoming Projects // Future Innovations</div>
+  <div class="dimensionweb-card">
+   <h3>DimensionWeb AI</h3>
+   <p>An immersive 3D-oriented multi-dimensional web architecture studio and creative engine enabling instant website synthesis, workspace control, and live AI UI generation.</p>
+   <div class="dim-features">
+    <div class="dim-feature-item"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></i> 3D Web Studio Architecture</div>
+    <div class="dim-feature-item"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"/></svg></i> Instant AI UI Synthesis</div>
+   </div>
+  </div>
+ </div>
 
-        <!-- 04 // UPCOMING PROJECTS SECTION -->
-        <div class="tilted-card" id="upcoming">
-            <div class="section-tag">04</div>
-            <div class="section-desc-title">Upcoming Projects // Future Innovations</div>
-            <div class="upcoming-showcase">
-                <div class="dimensionweb-card">
-                    <h3>DimensionWeb AI</h3>
-                    <p>An immersive 3D-oriented multi-dimensional web architecture studio and creative engine enabling instant website synthesis, workspace control, and live AI UI generation.</p>
-                    <div class="dim-features">
-                        <div class="dim-feature-item"><i class="fa-solid fa-cube"></i> 3D Web Studio Architecture</div>
-                        <div class="dim-feature-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Instant AI UI Synthesis</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+ <div class="tilted-card" id="requirements">
+  <div class="section-tag">05</div>
+  <div class="section-desc-title">Requirements Section // Tech Stack &amp; Keys</div>
+  <div class="h2">Project Requirements</div>
+  <div class="requirements-grid">
+   <div class="req-card"><div><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 0-5 1.5-5 3v2h5v1H5.5C3.5 9 3 11 3 12.5S3.5 16 5.5 16H7v-2.5C7 12 8 11 9.5 11h5c1.2 0 2-.8 2-2V6c0-1.5-1-3-4.5-3z"/><path d="M12 21c4 0 5-1.5 5-3v-2h-5v-1h6.5c2 0 2.5-2 2.5-3.5S20.5 8 18.5 8H17v2.5c0 1.5-1 2.5-2.5 2.5h-5c-1.2 0-2 .8-2 2v3c0 1.5 1 3 4.5 3z"/><circle cx="9.5" cy="5.8" r=".6"/><circle cx="14.5" cy="18.2" r=".6"/></svg></i><h3>Python</h3><p>Core programming language required to run computer vision and AI automation scripts.</p></div>
+    <a href="https://www.python.org/downloads/" class="req-btn mag" data-cursor="Get" target="_blank" rel="noopener">Download Python</a></div>
+   <div class="req-card"><div><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><h3>OpenCV</h3><p>Computer vision library for real-time image processing, hand tracking, and webcam feed.</p></div>
+    <a href="https://pypi.org/project/opencv-python/" class="req-btn mag" data-cursor="Get" target="_blank" rel="noopener">Get OpenCV</a></div>
+   <div class="req-card"><div><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg></i><h3>Gemini API Key</h3><p>Required for integrating Google's powerful generative AI capabilities into applications.</p></div>
+    <a href="https://aistudio.google.com/" class="req-btn mag" data-cursor="Get" target="_blank" rel="noopener">Get API Key</a></div>
+  </div>
+ </div>
 
-        <!-- 05 // REQUIREMENTS SECTION -->
-        <div class="tilted-card" id="requirements">
-            <div class="section-tag">05</div>
-            <div class="section-desc-title">Requirements Section // Tech Stack & Keys</div>
-            <div style="font-family:'Anton', sans-serif; font-size:2.2rem; text-transform:uppercase; margin-bottom:15px;">Project Requirements</div>
-            <div class="requirements-grid">
-                <div class="req-card">
-                    <div>
-                        <i class="fa-brands fa-python"></i>
-                        <h3>Python</h3>
-                        <p>Core programming language required to run computer vision and AI automation scripts.</p>
-                    </div>
-                    <a href="https://www.python.org/downloads/" class="req-btn" target="_blank">Download Python</a>
-                </div>
-                <div class="req-card">
-                    <div>
-                        <i class="fa-solid fa-eye"></i>
-                        <h3>OpenCV</h3>
-                        <p>Computer vision library for real-time image processing, hand tracking, and webcam feed.</p>
-                    </div>
-                    <a href="https://pypi.org/project/opencv-python/" class="req-btn" target="_blank">Get OpenCV</a>
-                </div>
-                <div class="req-card">
-                    <div>
-                        <i class="fa-solid fa-key"></i>
-                        <h3>Gemini API Key</h3>
-                        <p>Required for integrating Google's powerful generative AI capabilities into applications.</p>
-                    </div>
-                    <a href="https://aistudio.google.com/" class="req-btn" target="_blank">Get API Key</a>
-                </div>
-            </div>
-        </div>
+ <div class="tilted-card" id="passion">
+  <div class="section-tag">06</div>
+  <div class="section-desc-title">Passion Section // What drives me</div>
+  <div class="h2">My Passions</div>
+  <div class="passion-grid">
+   <div class="passion-card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="1.5"/><path d="M3.5 7.5L20 3.5l.8 3L4.3 10.5z"/><path d="M8 6.5l1.5 3M13 5.2l1.5 3"/></svg></i><h3>Editing</h3><p>Crafting cinematic visual cuts, dynamic transitions, and engaging video stories.</p></div>
+   <div class="passion-card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 014 4.5l-.7 4a2.5 2.5 0 01-4.3 1.2L15 16H9l-2 1.7A2.5 2.5 0 012.7 16.5l-.7-4A4 4 0 016 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/></svg></i><h3>Gaming</h3><p>Exploring virtual worlds, competitive gaming mechanics, and interactive physics.</p></div>
+   <div class="passion-card"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20M10 8.5L8 11l2 2.5M14 8.5l2 2.5-2 2.5"/></svg></i><h3>Developer</h3><p>Building high-performance web applications, tools, and immersive experiences.</p></div>
+  </div>
+ </div>
 
-        <!-- 06 // PASSION SECTION -->
-        <div class="tilted-card" id="passion">
-            <div class="section-tag">06</div>
-            <div class="section-desc-title">Passion Section // What drives me</div>
-            <div style="font-family:'Anton', sans-serif; font-size:2.2rem; text-transform:uppercase; margin-bottom:15px;">My Passions</div>
-            <div class="passion-grid">
-                <div class="passion-card">
-                    <i class="fa-solid fa-clapperboard"></i>
-                    <h3>Editing</h3>
-                    <p>Crafting cinematic visual cuts, dynamic transitions, and engaging video stories.</p>
-                </div>
-                <div class="passion-card">
-                    <i class="fa-solid fa-gamepad"></i>
-                    <h3>Gaming</h3>
-                    <p>Exploring virtual worlds, competitive gaming mechanics, and interactive physics.</p>
-                </div>
-                <div class="passion-card">
-                    <i class="fa-solid fa-laptop-code"></i>
-                    <h3>Developer</h3>
-                    <p>Building high-performance web applications, tools, and immersive experiences.</p>
-                </div>
-            </div>
-        </div>
+ <div class="tilted-card" id="contact">
+  <div class="section-tag">07</div>
+  <div class="section-desc-title">Contact Section // Let's build something</div>
+  <div class="contact-box">
+   <div><h2>Get In Touch</h2><p style="font-size:12px;color:#888;margin-top:5px">Have a project in mind or just want to say hi? Feel free to reach out.</p></div>
+   <a href="mailto:papajibolo0000@gmail.com" class="email-btn mag" data-cursor="Mail">papajibolo0000@gmail.com</a>
+  </div>
+ </div>
+</div></main>
 
-        <!-- 07 // CONTACT SECTION -->
-        <div class="tilted-card" id="contact">
-            <div class="section-tag">07</div>
-            <div class="section-desc-title">Contact Section // Let's build something</div>
-            <div class="contact-box">
-                <div>
-                    <h2>Get In Touch</h2>
-                    <p style="font-size:12px; color:#888; margin-top:5px;">Have a project in mind or just want to say hi? Feel free to reach out.</p>
-                </div>
-                <a href="mailto:papajibolo0000@gmail.com" class="email-btn">papajibolo0000@gmail.com</a>
-            </div>
-        </div>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$('.h-track>.tilted-card').forEach(c=>{const p=document.createElement('div');p.className='pn';c.before(p);p.appendChild(c)});
 
-    </div>
+/* ---------- Cursor + glowing particle trail ---------- */
+const cv=$('#fx'), ctx=cv.getContext('2d');
+let W,H,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size(); addEventListener('resize',size);
 
-    <script>
-        // Smooth Magnetic Cursor Animation with Trailing Physics
-        const dot = document.getElementById('cursorDot');
-        const zoomLens = document.getElementById('cursorZoom');
+let mx=-100,my=-100,px=-100,py=-100,inside=false,hover=false,tick=0;
+const parts=[],sps=[],rings=[];
+const SC=['#ffffff','#ffe9a8','#ffd27a','#ffb066','#ff8533'];
+function sparkle(x,y){
+  for(let i=0;i<22;i++){const a=Math.random()*6.283,v=1.5+Math.random()*6;
+    sps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:5+Math.random()*13,rot:Math.random()*6,vr:(Math.random()-.5)*.25,life:1,decay:.012+Math.random()*.014,ph:Math.random()*9,c:SC[i%SC.length]})}
+  rings.push({x,y,r:6,life:1});
+}
+function spawn(x,y,n,spd,burst){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, s=Math.random()*spd;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(burst?0:.3),life:1,decay:burst?.018+Math.random()*.02:.03+Math.random()*.035,r:burst?1.5+Math.random()*2.5:.8+Math.random()*2});
+  }
+}
+if(fine){
+  addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;inside=true;
+    const d=Math.hypot(mx-px,my-py);
+    if(!reduce) spawn(mx,my,Math.min(5,1+d/20),1,false);
+    px=mx;py=my;
+    document.body.style.setProperty('--gx',mx+'px');document.body.style.setProperty('--gy',my+'px');
+  });
+  addEventListener('mousedown',e=>{if(!reduce){sparkle(e.clientX,e.clientY);spawn(e.clientX,e.clientY,24,5,true)}});
+  document.addEventListener('mouseleave',()=>inside=false);
+  $$('a,.proj-box,.req-card,.passion-card').forEach(el=>{el.addEventListener('mouseenter',()=>hover=true);el.addEventListener('mouseleave',()=>hover=false)});
+}
+function frame(){
+  tick++;
+  /* idle sparks keep the pointer visible; more of them over clickable things */
+  if(inside&&!reduce&&tick%(hover?1:3)===0) spawn(mx,my,hover?2:1,hover?1.8:.6,false);
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.life-=p.decay;
+    if(p.life<=0){parts.splice(i,1);continue}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,6.283);
+    ctx.fillStyle=`rgba(255,${110+p.life*110|0},${p.life*60|0},${p.life})`;ctx.shadowColor='#ff6b00';ctx.shadowBlur=14;ctx.fill();
+  }
+  for(let i=sps.length-1;i>=0;i--){
+    const p=sps[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy=p.vy*.95+.05;p.rot+=p.vr;p.life-=p.decay;
+    if(p.life<=0){sps.splice(i,1);continue}
+    const r=p.s*p.life*(.55+.45*Math.sin(tick*.5+p.ph));
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.beginPath();
+    for(let j=0;j<8;j++){const a=j*Math.PI/4,rr=j%2?r*.22:r;ctx[j?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr)}
+    ctx.closePath();ctx.globalAlpha=Math.min(1,p.life*1.5);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=16;ctx.fill();ctx.restore();
+  }
+  for(let i=rings.length-1;i>=0;i--){
+    const g=rings[i];g.r+=7;g.life-=.04;if(g.life<=0){rings.splice(i,1);continue}
+    ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,6.283);ctx.strokeStyle=`rgba(255,190,110,${g.life*.7})`;ctx.lineWidth=2*g.life;ctx.shadowBlur=0;ctx.stroke();
+  }
+  if(inside&&fine){ctx.beginPath();ctx.arc(mx,my,2.2,0,6.283);ctx.fillStyle='#fff';ctx.shadowColor='#ffb066';ctx.shadowBlur=14;ctx.fill()}
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+if(fine) frame();
 
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let dotX = mouseX;
-        let dotY = mouseY;
-        let zoomX = mouseX;
-        let zoomY = mouseY;
+/* magnetic buttons */
+if(fine&&!reduce) $$('.mag').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+    gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.5,duration:.3,ease:'power2.out'})});
+  el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.8,ease:'elastic.out(1,.35)'}));
+});
 
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
+/* spotlight inside cards/boxes */
+$$('.tilted-card,.proj-box,.req-card,.passion-card').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')});
+});
 
-        function animateCursor() {
-            // Smooth lerp for dot (fast)
-            dotX += (mouseX - dotX) * 0.2;
-            dotY += (mouseY - dotY) * 0.2;
-            dot.style.left = dotX + 'px';
-            dot.style.top = dotY + 'px';
+/* 3D tilt (GSAP-driven, smooth) */
+gsap.set('.tilted-card',{rotateX:10,transformPerspective:1400});
+if(fine&&!reduce) $$('.tilted-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    gsap.to(card,{rotateX:-y*8,rotateY:x*8,duration:.5,ease:'power2.out',overwrite:'auto'})});
+  card.addEventListener('mouseleave',()=>gsap.to(card,{rotateX:10,rotateY:0,duration:.9,ease:'elastic.out(1,.5)',overwrite:'auto'}));
+});
 
-            // Smooth lerp for trailing zoom circle (elastic lag effect)
-            zoomX += (mouseX - zoomX) * 0.12;
-            zoomY += (mouseY - zoomY) * 0.12;
-            zoomLens.style.left = zoomX + 'px';
-            zoomLens.style.top = zoomY + 'px';
+/* hero name: split letters + intro */
+const nm=$('#name');nm.setAttribute('aria-label',nm.textContent);
+nm.innerHTML=[...nm.textContent].map(c=>`<span class="ch" aria-hidden="true">${c}</span>`).join('');
+if(!reduce){
+  gsap.from('.ch',{yPercent:110,rotateX:-80,opacity:0,duration:1.1,stagger:.06,ease:'power4.out',delay:.3});
+  gsap.from('.hero-subtitle',{opacity:0,y:20,duration:.8,delay:.2});
+  /* letters push away from the cursor */
+  if(fine) $$('.ch').forEach(c=>{
+    c.addEventListener('mouseenter',()=>gsap.fromTo(c,{y:0},{y:-18,duration:.25,yoyo:true,repeat:1,ease:'power2.out'}));
+  });
 
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
+}
 
-        // Interactive cursor expansion on clickable elements
-        const clickables = document.querySelectorAll('a, button, .proj-box, .req-card, .passion-card, .dim-feature-item');
-        clickables.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                zoomLens.style.width = '65px';
-                zoomLens.style.height = '65px';
-                zoomLens.style.borderColor = '#ff8533';
-                zoomLens.style.backgroundColor = 'rgba(255, 107, 0, 0.05)';
-            });
-            el.addEventListener('mouseleave', () => {
-                zoomLens.style.width = '40px';
-                zoomLens.style.height = '40px';
-                zoomLens.style.borderColor = 'rgba(255, 107, 0, 0.5)';
-                zoomLens.style.backgroundColor = 'transparent';
-            });
-        });
+/* ---------- horizontal scroll ---------- */
+let hst=null;
+const mm=gsap.matchMedia();
+mm.add('(min-width:901px)',()=>{
+  const track=$('.h-track'),dist=()=>track.scrollWidth-innerWidth,pns=$$('.pn');
+  const tween=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.portfolio-wrapper',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,end:()=>'+='+dist()*1.2,
+    onUpdate:self=>gsap.set('#mq',{x:-self.progress*500})}});
+  hst=tween.scrollTrigger;
+  if(!reduce){
+    pns.forEach((pn,i)=>{
+      gsap.set(pn,{transformPerspective:1200});
+      if(i) gsap.fromTo(pn,{rotateY:38,opacity:.2,scale:.86},{rotateY:0,opacity:1,scale:1,ease:'none',scrollTrigger:{trigger:pn,containerAnimation:tween,start:'left 98%',end:'left 45%',scrub:true}});
+      if(i<pns.length-1) gsap.fromTo(pn,{rotateY:0,opacity:1,scale:1},{rotateY:-30,opacity:.25,scale:.88,ease:'none',immediateRender:false,scrollTrigger:{trigger:pn,containerAnimation:tween,start:'right 35%',end:'right 0%',scrub:true}});
+      const items=pn.querySelectorAll('.proj-box,.req-card,.passion-card,.dim-feature-item');
+      if(items.length){gsap.set(items,{opacity:0,y:40});ScrollTrigger.create({trigger:pn,containerAnimation:tween,start:'left 80%',once:true,onEnter:()=>gsap.to(items,{opacity:1,y:0,duration:.8,stagger:.1,ease:'power3.out'})})}
+    });
+    gsap.to('#name',{xPercent:-35,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',containerAnimation:tween,start:'left 12%',end:'right 12%',scrub:true}});
+  }
+});
+mm.add('(max-width:900px)',()=>{
+  if(reduce)return;
+  $$('.tilted-card:not(#hero)').forEach(c=>gsap.from(c,{opacity:0,y:90,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 88%'}}));
+  $$('.proj-box,.req-card,.passion-card').forEach(el=>gsap.from(el,{opacity:0,y:30,duration:.7,scrollTrigger:{trigger:el,start:'top 92%'}}));
+});
+if(!reduce) ScrollTrigger.create({onUpdate:self=>gsap.to('#mq',{skewX:gsap.utils.clamp(-14,14,-self.getVelocity()/250),duration:.3,overwrite:'auto'})});
+addEventListener('load',()=>ScrollTrigger.refresh());
 
-        // Scroll Indicator Thumb Movement
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = scrollTop / docHeight;
-            const thumb = document.getElementById('scrollThumb');
-            thumb.style.transform = `translateY(${scrollPercent * 100}px)`;
-        });
+/* ---------- 3D background (Three.js) ---------- */
+let sp=0,spT=0,mnx=0,mny=0;
+try{
+if(window.THREE){
+  const r=new THREE.WebGLRenderer({canvas:$('#three'),alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=10;
+  const U={t:{value:0},amp:{value:.38},c1:{value:new THREE.Color(0xff6b00)},c2:{value:new THREE.Color(0xffb066)}};
+  const vert=`uniform float t,amp;varying vec3 vN,vV;varying float vD;
+   void main(){vec3 p=position;float d=sin(p.x*1.6+t)*sin(p.y*1.8+t*1.2)*sin(p.z*1.5+t*.9);p+=normal*d*amp;vD=d;
+   vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+  const solid=new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,transparent:true,depthWrite:false,
+   fragmentShader:`uniform vec3 c1,c2;varying vec3 vN,vV;varying float vD;
+   void main(){float f=pow(1.-max(dot(vN,vV),0.),2.2);vec3 col=mix(c1*.12,c2,f)+c1*vD*.4;col+=vec3(1.,.85,.6)*pow(f,5.)*.9;gl_FragColor=vec4(col,.5+f*.5);}`});
+  const wire=new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,wireframe:true,transparent:true,
+   fragmentShader:`uniform vec3 c2;void main(){gl_FragColor=vec4(c2,.16);}`});
+  const geo=new THREE.SphereGeometry(2,64,64);
+  const G=new THREE.Group();G.add(new THREE.Mesh(geo,solid),new THREE.Mesh(geo,wire));
+  const bm=(c,o)=>new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:o});
+  const ring1=new THREE.Mesh(new THREE.TorusGeometry(3.3,.012,8,140),bm(0xff6b00,.9)),
+        ring2=new THREE.Mesh(new THREE.TorusGeometry(4,.012,8,140),bm(0xffb066,.6));
+  G.add(ring1,ring2);
+  const sats=[0,1,2,3].map(i=>{const m=new THREE.Mesh(i%2?new THREE.OctahedronGeometry(.28):new THREE.TetrahedronGeometry(.32),bm(i%2?0xffb066:0xff6b00,.95));G.add(m);return m});
+  sc.add(G);
+  const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.4,.38,140,20),bm(0xff6b00,.35));sc.add(knot);
+  const mk=(n,sz,o)=>{const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);
+   for(let i=0;i<n;i++){const rr=8+Math.random()*22,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);
+    p[i*3]=rr*Math.sin(b)*Math.cos(a);p[i*3+1]=rr*Math.sin(b)*Math.sin(a);p[i*3+2]=rr*Math.cos(b)}
+   g.setAttribute('position',new THREE.BufferAttribute(p,3));
+   const pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xff8533,size:sz,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);return pts};
+  const dust=mk(1600,.05,.8),big=mk(120,.16,.9);
+  function rs(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  rs();addEventListener('resize',rs);
+  addEventListener('mousemove',e=>{mnx=e.clientX/innerWidth-.5;mny=e.clientY/innerHeight-.5});
+  addEventListener('mousedown',()=>{gsap.fromTo(U.amp,{value:1.1},{value:.38,duration:1.2,ease:'elastic.out(1,.4)'});gsap.fromTo(G.scale,{x:1.25,y:1.25,z:1.25},{x:1,y:1,z:1,duration:1,ease:'elastic.out(1,.4)'})});
+  addEventListener('scroll',()=>spT=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),{passive:true});
+  const clk=new THREE.Clock(),c1a=new THREE.Color(0xff6b00),c1b=new THREE.Color(0xff2d55),tmp=new THREE.Color();
+  (function loop(){
+    const k=reduce?0:1,t=clk.getElapsedTime()*k;sp+=(spT-sp)*.06;
+    U.t.value=t;U.c1.value.copy(tmp.copy(c1a).lerp(c1b,Math.abs(Math.sin(sp*Math.PI*2))));
+    const wide=innerWidth>900;
+    G.position.set(wide?6.5-sp*13:0,Math.sin(sp*Math.PI*3)*1.8+mny*-1.2,Math.sin(sp*Math.PI)*-1);
+    G.position.x+=mnx*1.2;G.rotation.y=t*.15+sp*6;G.rotation.x=sp*3;
+    ring1.rotation.set(t*.5+1.1,t*.3,0);ring2.rotation.set(-t*.35,t*.4+.6,1.2);
+    sats.forEach((m,i)=>{const a=t*(.5+i*.15)+i*1.57,rr=3.3+i*.25;m.position.set(Math.cos(a)*rr,Math.sin(a*1.3)*1.4,Math.sin(a)*rr);m.rotation.set(t*2,t*1.5,0)});
+    knot.position.set(wide?11-sp*24:0,-2+Math.sin(sp*Math.PI*2)*2,-3);knot.rotation.set(t*.25+sp*7,t*.35,0);
+    dust.rotation.y=t*.02+sp*1.2+mnx*.4;dust.rotation.x=mny*.3;big.rotation.y=-t*.03-sp*.8;
+    cam.position.x+=(mnx*1.6-cam.position.x)*.05;cam.position.y+=(-mny*1.6-cam.position.y)*.05;cam.position.z=10-Math.sin(sp*Math.PI)*2;
+    cam.lookAt(0,0,0);r.render(sc,cam);requestAnimationFrame(loop);
+  })();
+}
+}catch(e){console.warn('WebGL unavailable',e)}
 
-        // 3D Card Mouse Tilt Effect
-        const tiltCards = document.querySelectorAll('.tilted-card');
+/* scroll UI */
+const prog=$('#progress'),thumb=$('#thumb');
+function onScroll(){
+  const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  prog.style.transform=`scaleX(${p})`;thumb.style.transform=matchMedia('(min-width:901px)').matches?`translateX(${p*100}px)`:`translateY(${p*100}px)`;
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-        tiltCards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = -((y - centerY) / centerY) * 5;
-                const rotateY = ((x - centerX) / centerX) * 5;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(10deg) translateY(0px)`;
-            });
-        });
-    </script>
+/* active nav */
+const links=$$('.header-nav a');
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))
+}),{rootMargin:matchMedia('(min-width:901px)').matches?'0px -45% 0px -45%':'-45% 0px -45% 0px'});
+$$('.tilted-card').forEach(c=>io.observe(c));
+</script>
 </body>
 </html>
