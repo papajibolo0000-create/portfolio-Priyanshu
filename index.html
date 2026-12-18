@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-fx="lite">
 <head>
@@ -6,6 +7,7 @@
 <title>Priyanshu Kumar — Vibe Coder</title>
 <meta name="description" content="Priyanshu Kumar is a vibe coder building Windows apps, AI agents and computer-vision tools. Download Vireo, Jarvis Air Mouse and more.">
 <meta name="theme-color" content="#0a0806">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110e'/%3E%3C/svg%3E">
 <meta property="og:title" content="Priyanshu Kumar — Vibe Coder">
 <meta property="og:description" content="Windows apps, AI agents and computer-vision tools. Ready to download.">
 <meta property="og:type" content="website">
@@ -30,7 +32,9 @@ html[data-fx=full] #gl{display:block}
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,8,6,.86);border-bottom:1px solid var(--line)}
 html[data-fx=full] header{backdrop-filter:blur(14px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font:400 1.05rem var(--k);color:var(--ink);text-decoration:none;letter-spacing:.03em}
+.brand{display:inline-flex;align-items:center;gap:10px;font:400 1.05rem var(--k);color:var(--ink);text-decoration:none;letter-spacing:.03em}
+.logo{width:30px;height:30px;flex:none;display:block;transition:transform .25s ease}
+.brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
 nav{display:flex;gap:24px}
 nav a{color:var(--mute);text-decoration:none;font-size:.92rem;transition:color .2s}
 nav a:hover,nav a.on{color:var(--o2)}
@@ -85,13 +89,10 @@ html[data-fx=full] .card:hover::before{opacity:1}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
 .txt{display:flex;flex-direction:column;gap:14px;align-self:stretch}
 
-/* ---------- Vireo notch preview (pure CSS/SVG, no image) ---------- */
-.demo{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);position:relative;overflow:hidden;
- background:radial-gradient(120% 90% at 20% 0%,#4a2208 0%,transparent 60%),radial-gradient(90% 90% at 100% 100%,#5a2406 0%,transparent 55%),linear-gradient(135deg,#1c0d04,#0b0705 60%,#241006)}
+.demo{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#4a2208 0%,transparent 60%),radial-gradient(90% 90% at 100% 100%,#5a2406 0%,transparent 55%),linear-gradient(135deg,#1c0d04,#0b0705 60%,#241006)}
 .demo::after{content:'';position:absolute;inset:auto 14% 22% 14%;height:34%;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.025)}
 .demo small{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--mute);font-size:.8rem;z-index:2}
-.notch{position:absolute;z-index:3;top:0;left:50%;translate:-50% 0;width:min(74%,330px);height:42px;background:#000;border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 22px 22px;color:#fff;cursor:pointer;overflow:hidden;text-align:left;font:500 .82rem var(--b);
- box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06);transition:width .5s cubic-bezier(.2,.9,.3,1.1),height .5s cubic-bezier(.2,.9,.3,1.1),border-radius .5s}
+.notch{position:absolute;z-index:3;top:0;left:50%;translate:-50% 0;width:min(74%,330px);height:42px;background:#000;border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 22px 22px;color:#fff;cursor:pointer;overflow:hidden;text-align:left;font:500 .82rem var(--b);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06);transition:width .5s cubic-bezier(.2,.9,.3,1.1),height .5s cubic-bezier(.2,.9,.3,1.1),border-radius .5s}
 .notch[aria-expanded=true]{width:min(92%,420px);height:128px;border-radius:0 0 28px 28px}
 .nrow{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 20px}
 .gh{width:18px;height:18px;fill:#f4efe9;display:block}
@@ -119,7 +120,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;pointer-events:none;background:#fff;color:#111;padding:11px 20px;border-radius:99px;font-size:.9rem;font-weight:500;z-index:99;transition:.3s}
 #toast.show{opacity:1;translate:-50% 0}
 
-/* ---------- Side-scroll mode (laptops / PC) ---------- */
 html.hs{scroll-behavior:auto}
 html.hs #pin{position:sticky;top:0;height:100vh;overflow:hidden}
 html.hs #main{position:relative;display:flex;width:max-content;height:100%;will-change:transform}
@@ -140,13 +140,22 @@ html.hs #main>#projects .card.big{width:min(900px,64vw)}
 @media(hover:hover) and (pointer:fine){html[data-fx=full],html[data-fx=full] *{cursor:none!important}}
 #cur{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
 html[data-fx=full] #cur{display:block}
-#cur-dot,#cur-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
-#cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--o2);box-shadow:0 0 12px var(--o);transition:opacity .2s,background .2s}
-#cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(255,176,102,.65);background:rgba(255,107,0,.06);transition:opacity .2s,width .2s,height .2s,margin .2s,border-color .2s,background .2s}
-#cur.on #cur-dot,#cur.on #cur-ring{opacity:1}
-#cur.hov #cur-ring{width:52px;height:52px;margin:-26px 0 0 -26px;border-color:var(--o);background:rgba(255,107,0,.14)}
-#cur.hov #cur-dot{background:#fff;box-shadow:0 0 16px var(--o2)}
-#cur.dn #cur-ring{width:28px;height:28px;margin:-14px 0 0 -14px;background:rgba(255,107,0,.28)}
+#cur-glow,#cur-ring,#cur-dot{position:fixed;top:0;left:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+#cur-glow{width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.16),rgba(255,176,102,.04) 45%,transparent 70%);transition:opacity .25s}
+#cur-ring{width:46px;height:46px;margin:-23px 0 0 -23px;transition:opacity .2s}
+#cur-ring svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .22s cubic-bezier(.2,.9,.3,1.2);animation:cur-spin 9s linear infinite}
+#cur-ring .arc{fill:none;stroke:rgba(255,176,102,.72);stroke-width:1.4;stroke-dasharray:18 10;stroke-linecap:round;transition:stroke .2s,stroke-width .2s}
+#cur-ring .tick{stroke:rgba(255,107,0,.85);stroke-width:1.6;stroke-linecap:round;transition:stroke .2s}
+#cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;transition:opacity .2s}
+#cur-dot i{display:block;width:100%;height:100%;border-radius:2px;background:#fff;box-shadow:0 0 10px var(--o2),0 0 22px var(--o);transform:rotate(45deg);transition:transform .2s cubic-bezier(.2,.9,.3,1.2),background .2s}
+#cur.on #cur-glow,#cur.on #cur-ring,#cur.on #cur-dot{opacity:1}
+#cur.hov #cur-ring svg{transform:scale(1.38);animation-duration:4s}
+#cur.hov #cur-ring .arc{stroke:var(--o);stroke-width:1.8}
+#cur.hov #cur-ring .tick{stroke:#fff}
+#cur.hov #cur-dot i{transform:rotate(135deg) scale(1.25);background:var(--o2)}
+#cur.dn #cur-ring svg{transform:scale(.76)}
+#cur.dn #cur-dot i{transform:rotate(45deg) scale(.75);background:#fff}
+@keyframes cur-spin{to{rotate:360deg}}
 </style>
 </head>
 <body>
@@ -155,7 +164,7 @@ html[data-fx=full] #cur{display:block}
 
 <header>
  <div class="wrap">
-  <a class="brand" href="#hero">Priyanshu Kumar</a>
+  <a class="brand" href="#hero"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff6b00"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#14110e"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="url(#lg)" stroke-opacity=".55" stroke-width="1.5"/><path d="M9 23V9h6.2a4.4 4.4 0 0 1 0 8.8H12v5.2H9zm3-7.8h3a1.8 1.8 0 0 0 0-3.6h-3v3.6z" fill="url(#lg)"/><circle cx="22.5" cy="21" r="2.3" fill="#ffb066"/></svg><span>Priyanshu Kumar</span></a>
   <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#setup">Setup</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
  </div>
  <div class="bar" aria-hidden="true"></div>
@@ -201,7 +210,6 @@ html[data-fx=full] #cur{display:block}
   <h2>Projects</h2>
   <p class="sub">Apps marked with a download button install straight on Windows.</p>
   <div class="grid">
-
    <article class="card big">
     <div class="split">
      <div class="txt">
@@ -293,27 +301,19 @@ html[data-fx=full] #cur{display:block}
 
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Priyanshu Kumar</span><span>Vibe coder · Editor · Gamer</span></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="cur" aria-hidden="true"><div id="cur-ring"></div><div id="cur-dot"></div></div>
+<div id="cur" aria-hidden="true"><div id="cur-glow"></div><div id="cur-ring"><svg viewBox="0 0 46 46"><circle class="arc" cx="23" cy="23" r="17"/><path class="tick" d="M23 1v4M23 41v4M1 23h4M41 23h4"/></svg></div><div id="cur-dot"><i></i></div></div>
 
 <script>
-/* ==========================================================
-   DOWNLOAD LINKS — edit only this block.
-   A "direct" URL (one that serves the .exe itself, e.g. a GitHub
-   Releases asset or a download####.mediafire.com/... link) starts the
-   download immediately without leaving the page.
-   A mediafire.com/file/... URL is a web page, so it opens in a new tab.
-   ========================================================== */
 const FILES={
- vireo:   {url:'https://www.mediafire.com/file/uud12fmx85f228h/Vireo-Setup-1.3.0.exe/file',        name:'Vireo-Setup-1.3.0.exe'},
- jarvis:  {url:'https://www.mediafire.com/file/5xf5fwhsbj3enrm/Jarvis_Air_Mouse_Setup.exe/file',  name:'Jarvis_Air_Mouse_Setup.exe'},
- steering:{url:'https://www.mediafire.com/file/ur9pagisqd5ta5e/AI_Pro_Racing_Setup.exe/file',     name:'AI_Pro_Racing_Setup.exe'}
+ vireo:{url:'https://www.mediafire.com/file/uud12fmx85f228h/Vireo-Setup-1.3.0.exe/file',name:'Vireo-Setup-1.3.0.exe'},
+ jarvis:{url:'https://www.mediafire.com/file/5xf5fwhsbj3enrm/Jarvis_Air_Mouse_Setup.exe/file',name:'Jarvis_Air_Mouse_Setup.exe'},
+ steering:{url:'https://www.mediafire.com/file/ur9pagisqd5ta5e/AI_Pro_Racing_Setup.exe/file',name:'AI_Pro_Racing_Setup.exe'}
 };
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mq=q=>matchMedia(q).matches,root=document.documentElement;
 $('#yr').textContent=new Date().getFullYear();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('show'),3200)};
 
-/* downloads */
 const isPage=u=>/mediafire\.com\/file\//.test(u);
 $$('[data-file]').forEach(a=>{
  const f=FILES[a.dataset.file];if(!f)return;
@@ -327,13 +327,11 @@ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('papajibolo00
 const nt=$('#notch');nt.onclick=()=>nt.setAttribute('aria-expanded',nt.getAttribute('aria-expanded')!=='true');
 const tick=()=>{$('#tm').textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
 
-/* ---------- auto-detect device for lite or 3D mode ---------- */
 const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2',{failIfMajorPerformanceCaveat:true})||document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}))}catch(e){return false}})();
 const weak=mq('(prefers-reduced-motion:reduce)')||!mq('(hover:hover) and (pointer:fine)')||innerWidth<900||(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4)||(navigator.connection&&navigator.connection.saveData);
 const full=hasGL&&!weak;
 root.dataset.fx=full?'full':'lite';
 
-/* ---------- scroll: side-scroll on laptop/PC, normal on phones ---------- */
 let sp=0,hs=false,x=0,maxX=0,raf=0;
 const bar=$('.bar'),links=$$('nav a'),scroller=$('#scroller'),track=$('#main'),secs=$$('#main>section[id]');
 const setOn=id=>links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
@@ -363,30 +361,27 @@ addEventListener('load',layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 layout();
 
-/* nav / anchor clicks move sideways in side-scroll mode */
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||!hs)return;
  const t=document.getElementById(a.hash.slice(1));if(!t)return;
  e.preventDefault();scrollTo({top:Math.min(t.offsetLeft,maxX),behavior:'smooth'});
 });
-/* trackpad two-finger sideways swipe also works */
 addEventListener('wheel',e=>{if(hs&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
 
-/* active link on phones / narrow screens */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!hs&&e.isIntersecting)setOn(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 
-/* ---------- 3D mode only ---------- */
 let curId=0;
 const stopFX=()=>{cancelAnimationFrame(curId);curId=0;root.dataset.fx='lite';const c=$('#cur');if(c)c.classList.remove('on','hov','dn')};
 if(full){
- const cur=$('#cur'),dot=$('#cur-dot'),ring=$('#cur-ring');
+ const cur=$('#cur'),glow=$('#cur-glow'),dot=$('#cur-dot'),ring=$('#cur-ring');
  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
  const curLoop=()=>{
   curId=0;
-  rx+=(mx-rx)*.22;ry+=(my-ry)*.22;
+  rx+=(mx-rx)*.2;ry+=(my-ry)*.2;
   if(Math.abs(mx-rx)<.2)rx=mx;if(Math.abs(my-ry)<.2)ry=my;
-  ring.style.transform='translate3d('+rx+'px,'+ry+'px,0)';
+  const tr='translate3d('+rx+'px,'+ry+'px,0)';
+  ring.style.transform=tr;glow.style.transform=tr;
   if(rx!==mx||ry!==my)curId=requestAnimationFrame(curLoop);
  };
  addEventListener('pointermove',e=>{
