@@ -20,7 +20,7 @@
 :root{--bg:#0a0806;--ink:#f4efe9;--mute:#a39a90;--line:rgba(255,255,255,.1);--o:#ff6b00;--o2:#ffb066;--f:'Unbounded',system-ui,sans-serif;--b:'Outfit',system-ui,sans-serif;--k:'Komika Axis',var(--f)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[data-fx=lite] body{background:radial-gradient(900px 520px at 88% -5%,rgba(255,107,0,.16),transparent 70%),radial-gradient(700px 500px at -10% 45%,rgba(255,107,0,.07),transparent 70%),var(--bg)}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
 html[data-fx=full] #gl{display:block}
@@ -55,15 +55,15 @@ nav a:hover,nav a.on{color:var(--o2)}
 .btn.g:hover{border-color:var(--o);background:rgba(255,107,0,.08)}
 .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-#hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
-.st{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:.92rem;margin-bottom:22px}
+#hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 60px}
+.st{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:.88rem;margin-bottom:14px}
 .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
-h1{font:700 clamp(2.5rem,min(8.2vw,14vh),6.8rem)/1.02 var(--f);letter-spacing:-.04em}
+h1{font:700 clamp(2.2rem,min(6.2vw,11.5vh),5.2rem)/1.03 var(--f);letter-spacing:-.04em}
 h1 span{display:block}
-.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--mute);max-width:46ch;margin:28px 0 34px}
+.lead{font-size:clamp(.98rem,1.5vw,1.12rem);color:var(--mute);max-width:46ch;margin:18px 0 24px}
 .lead b{color:var(--ink);font-family:var(--k);font-weight:400;letter-spacing:.03em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
-.hint{display:none;margin-top:30px;color:var(--mute);font-size:.85rem;letter-spacing:.04em;align-items:center;gap:10px}
+.hint{display:none;margin-top:20px;color:var(--mute);font-size:.84rem;letter-spacing:.04em;align-items:center;gap:10px}
 .hint i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite;color:var(--o2)}
 @keyframes nudge{50%{transform:translateX(7px)}}
 .orb{display:none}
@@ -71,8 +71,8 @@ html[data-fx=lite] .orb{display:block;position:absolute;right:0;top:50%;translat
 
 section{padding:90px 0}
 section:not(#hero){content-visibility:auto;contain-intrinsic-size:auto 640px}
-h2{font:600 clamp(1.6rem,3.3vw,2.5rem)/1.15 var(--f);letter-spacing:-.03em;margin-bottom:12px}
-.sub{color:var(--mute);max-width:56ch;margin-bottom:40px}
+h2{font:600 clamp(1.45rem,2.7vw,2.15rem)/1.15 var(--f);letter-spacing:-.03em;margin-bottom:10px}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:28px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .about p{color:var(--mute);margin-bottom:14px;max-width:58ch}
 .about p b{color:var(--ink);font-weight:600}
@@ -81,7 +81,7 @@ h2{font:600 clamp(1.6rem,3.3vw,2.5rem)/1.15 var(--f);letter-spacing:-.03em;margi
 .list span{color:var(--mute);text-align:right}
 
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.card{grid-column:span 3;position:relative;background:rgba(20,17,14,.9);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .25s}
+.card{grid-column:span 3;position:relative;background:rgba(20,17,14,.9);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:border-color .25s}
 .card.big{grid-column:span 6}.card.s{grid-column:span 2}
 .card:hover{border-color:rgba(255,107,0,.55)}
 html[data-fx=full] .card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .25s,transform .18s}
@@ -136,9 +136,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 html.hs{scroll-behavior:auto}
 html.hs #pin{position:sticky;top:0;height:100vh;overflow:hidden}
 html.hs #main{position:relative;display:flex;width:max-content;height:100%;will-change:transform}
-html.hs #main>section{flex:none;min-width:100vw;height:100vh;padding:84px 0 28px;display:flex;align-items:center;content-visibility:visible;contain-intrinsic-size:none}
-html.hs #main>section .wrap{width:min(1120px,100vw - 160px)}
-html.hs #hero{min-height:0;padding:84px 0 28px}
+html.hs #main>section{flex:none;min-width:100vw;height:100vh;padding:74px 0 24px;display:flex;align-items:center;content-visibility:visible;contain-intrinsic-size:none}
+html.hs #main>section .wrap{width:min(1120px,100vw - 120px)}
+html.hs #hero{min-height:0;padding:74px 0 24px}
 html.hs .hint{display:flex}
 html.hs .sub{margin-bottom:28px}
 html.hs #main>#projects{justify-content:flex-start}
@@ -389,7 +389,7 @@ root.dataset.fx=full?'full':'lite';
 let sp=0,hs=false,x=0,maxX=0,raf=0;
 const bar=$('.bar'),links=$$('nav a'),scroller=$('#scroller'),track=$('#main'),secs=$$('#main>section[id]');
 const setOn=id=>links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
-const wantHS=()=>innerWidth>=1024&&innerHeight>=560&&mq('(hover:hover) and (pointer:fine)')&&!mq('(prefers-reduced-motion:reduce)');
+const wantHS=()=>innerWidth>=900&&innerHeight>=460&&mq('(hover:hover) and (pointer:fine)')&&!mq('(prefers-reduced-motion:reduce)');
 
 function layout(){
  hs=wantHS();root.classList.toggle('hs',hs);
@@ -413,7 +413,7 @@ addEventListener('scroll',kick,{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
 addEventListener('load',layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
-if(window.ResizeObserver)new ResizeObserver(layout).observe(track);
+let lastW=0;if(window.ResizeObserver)new ResizeObserver(()=>{if(track.scrollWidth!==lastW){lastW=track.scrollWidth;layout()}}).observe(track);
 layout();
 
 /* nav / anchor clicks move sideways in side-scroll mode */
